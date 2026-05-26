@@ -1,59 +1,50 @@
 # LEONARDO ALEXIS LUNA MORENO 10 / 05 / 2023, 1:07 de la tarde
-# Calculadora de métodos numéricos versión 
 
-# # La interfaz gráfica para métodos númericos 
-# Revisar después 
-
-from tkinter import * 
-import tkinter as tk   
-import datetime 
-from datetime import date     
-import time 
-
-# Actualmente estoy trabajando con el Python 3.10.9 ( 10 / 05 / 2023, 1:07 de la tarde )
-# ¿ Qué versión de python y tkinter estoy usando actualmente, ¿ Dicha edición tiene soporte o algo así, 
-# además de tener soporte, la documentación referente a está versión de python está bien documentada ? 
-# Siendo que han pasado 2 años desde el inicio del desarrollo, algo debió haber cambiado, lo investigaré después, 
-# teniendo internet. 
+# Nueva revisión 25 / 05 / 2026, 23:15 pm
+# Se revisará la documentación del código y se eliminaran algunos botones de la interfaz
 
 
-# Inicio de la definición de objetos dentro del progrma. 
+# Importación de las principales librerias que hacen funcionar el código 
+from tkinter import *                         # La librería Tkinter sirve para crear interfaces gráficas, usando " * " al final de está línea, se agregan todas sus funciones
+import tkinter as tk                          # 
+import datetime                               # Usando está librería, se importa la fecha local del equipo, de está manera podemos agregar la fecha en la interfaz  
+from datetime import date                     # 
+import time                                   # Usando está librería se importa la hora local del equipo. 
 
-class Ventana():                                             # Definiendo la clase " Ventana "
-    def __init__(self):                                      # ¿Qué ímplica está línea del código? Según recuerdo, aquí la palabra " Self ", es un parámetro dentro del programa, ¿Pero exactamente para que sirve? ¿ O qué función tiene ? ¿ Cuál es la finalidad de hacerlo así, o existe otra forma ?
+                                              # Actualmente estoy trabajando con el Python 3.10.9 ( 10 / 05 / 2023, 1:07 de la tarde )
+                                              # ¿ Qué versión de python y tkinter estoy usando actualmente, ¿ Dicha edición tiene soporte o algo así, 
+                                              # además de tener soporte, la documentación referente a está versión de python está bien documentada ? 
+                                              # Siendo que han pasado 2 años desde el inicio del desarrollo, algo debió haber cambiado, lo investigaré después, 
+                                              # teniendo internet. 
 
-            # Ventana principal 1
-            self.ventana = tk.Tk()
-            self.ventana.iconbitmap("../Calculadora_de_Métodos_Numéricos_Ecuaciones_Diferenciales_etc/mad.ico") # Icóno de la ventana
-            self.ventana.geometry("2000x700")                 # Tamaño de la ventana por defecto 
-         
-        #### Borrar posteriormente  
-        #   self.ventana.geometry("750x150") Con esta línea se muestra solo una parte del programa
-        #   self.ventana.resizable(1200,1200)                # El programa funciona según lo esperado, incluso sin está línea
-        #### Borrar posteriormente
-
-            self.ventana.title("UNA CALCULADORA PARA PROFESIONALES, PROGRAMADA POR UN PROFESIONAL ") # Título de la ventana
-        #   self.ventana.title("LA CALCULADORA DE LÉON: EL PROFESIONAL")  # Título alterno. 
-            self.ventana.config(bg = "darkred")     # bg funciona igual que background, define el color de la ventana  
-            self.ventana.config(bd = 10)            # bd sirve para agregar los marcos a las ventanas 
-            self.ventana.config(relief = "groove")  # Aquí se agrega el marco predeterminado " groove " 
-            self.ventana.config(cursor = "hand2")   # Aquí se agrega el tipo de cursor predominante en la ventana, buscar otro tipo de cursor, que no sea una mano señalando 
-
-            #miImagen = PhotoImage(file = "blanco1.png") # photoimage permite rescatar y manipular imagenes
-            #Label(self.ventana,image = miImagen).place(x = 60, y = 10)
+                                              # Han pasado casi 3 años desde que revise este código, a juzgar por la fecha escrita en la línea 14 del código 
+                                              # Actualmente la fecha es 25 / 05 / 2026, hace 2 días instalé python 3.14.5, pero ese interprete no reconocía algunas 
+                                              # de las librerías necesarias para hacer funcionar el código, finalmente decidí volver a usar la versión 3.10.5 
+                                              # Ahora lo primero que haré con está versión de está rama, es limpiar la documentación del código y eliminar algunos botones de la interfaz 
 
 
-            # Reloj dígital
-            self.etiquetahms = tk.Label(font = ("Arial", 32), fg = "darkred", bg = "white", pady = 10, padx = 55)
-            # En La línea de arriba los primeros 3 argumentos permiten definir el tipo de fuente y color de los números, 
-            # y el fondo de color de la etiqueta, el argumento 4 y 5 definen el espacio que hay entre las letras y el recuadro 
-            self.etiquetahms.config(bd=10)              # bd agrega los marcos del recuadro del reloj dígital  
-            self.etiquetahms.config(relief = "groove")  # Aquí se agrega el marco predeterminado " groove "  
-            self.etiquetahms.place(x = 0, y = 0)        # Aquí se define el lugar que ocupará el reloj dentro de la ventana 
-            self.actualizacion()                        # Sin está linea el reloj no avanza, aparece un recuadro blanco 
+# Inicio de la definición de objetos dentro del programa
+class Ventana():                                                                                                    # Definiendo la clase " Ventana "
+    def __init__(self):                                                                                             # ¿Qué ímplica está línea del código? Según recuerdo, aquí la palabra " Self ", es un parámetro dentro del programa, ¿Pero exactamente para que sirve? ¿ O qué función tiene ? ¿ Cuál es la finalidad de hacerlo así, o existe otra forma ?
 
+            # Ventana principal 1, aquí se mostraran los menús de la interfaz gráfica.
+            self.ventana = tk.Tk()                                                                                  #
+            self.ventana.iconbitmap("../Calculadora_de_Métodos_Numéricos_Ecuaciones_Diferenciales_etc/mad.ico")     # Icóno de la ventana
+            self.ventana.geometry("2000x700")                                                                       # Tamaño de la ventana por defecto 
+            self.ventana.title("UNA CALCULADORA PARA PROFESIONALES, PROGRAMADA POR UN PROFESIONAL ")                # Título de la ventana
+            self.ventana.config(bg = "darkred")                                                                     # bg funciona igual que background, define el color de la ventana  
+            self.ventana.config(bd = 10)                                                                            # bd sirve para agregar los marcos a las ventanas, así como el ancho de los mismos
+            self.ventana.config(relief = "groove")                                                                  # Aquí se agrega el marco predeterminado " groove " 
+            self.ventana.config(cursor = "hand2")                                                                   # Aquí se agrega el tipo de cursor predominante en la ventana, buscar otro tipo de cursor, que no sea una mano señalando 
 
-            # Calendario dígital
+            # Reloj dígital, a continuación se definen las características del recuadro en donde estará posicionado el reloj.
+            self.etiquetahms = tk.Label(font = ("Arial", 32), fg = "darkred", bg = "white", pady = 10, padx = 55)   # Aqui los primeros 3 argumentos permiten definir el tipo de fuente y color de los números, y el fondo de color de la etiqueta, el argumento 4 y 5 definen el espacio que hay entre las letras y el recuadro. 
+            self.etiquetahms.config(bd = 10)                                                                        # bd agrega los marcos del recuadro del reloj dígital  
+            self.etiquetahms.config(relief = "groove")                                                              # Aquí se agrega el marco predeterminado " groove ", al igual que en la ventana principal.  
+            self.etiquetahms.place(x = 0, y = 0)                                                                    # Aquí se define el lugar que ocupará el reloj dentro de la ventana.
+            self.actualizacion()                                                                                    # Sin está linea el reloj no avanza, aparece un recuadro en blanco.  
+
+            # Calendario dígital, a continuación se definen las características del recuadro en donde estará posicionado el calendario de la interfaz. 
             self.week_day_label = tk.Label(text="Leonardo", font=("Arial",32), fg = 'darkred', bg = 'white', pady = 10, padx = 30)
             # En La línea de arriba los primeros 3 argumentos permiten definir el tipo de fuente y color de los números, 
             # y el fondo de color de la etiqueta, el argumento 4 y 5 definen el espacio que hay entre las letras y el recuadro 
